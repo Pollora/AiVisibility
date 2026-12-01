@@ -28,7 +28,7 @@
         "php": ">=8.3"
     },
     "require-dev": {
-        "antecedent/patchwork": "dev-master#d588654e5c1304810b038db2b5c98d39b6f76c61 as 2.2.6",
+        "antecedent/patchwork": "dev-master as 2.2.6",
         "brain/monkey": "^2.6",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
         "laravel/pint": "^1.18",

@@ -7,7 +7,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## Unreleased
 
-- Development only: require the Patchwork commit that fixes directory iteration (antecedent/patchwork#235) until it is released, so a mutation score is not computed from broken test runs.
+- Development only: `antecedent/patchwork` 2.2.6 or later is required (it holds antecedent/patchwork#235), so that a mutation score is not computed from broken test runs.
 
 ## 1.3.3
 

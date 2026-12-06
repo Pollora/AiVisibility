@@ -109,7 +109,7 @@ routing all follow. There should be no second list anywhere.
 ## Changing behaviour
 
 - Anything a user would notice belongs in `CHANGELOG.md` under `Unreleased`.
-- User-facing strings go through `__()` with the `ai-visibility` text domain and
+- User-facing strings go through `__()` with the `amphibee-ai-visibility` text domain and
   are escaped at the point of output, never before.
 - New hooks are prefixed `ai_visibility_` and go through `Support\Filters` so a
   third-party callback returning the wrong type cannot break the site.
@@ -130,8 +130,8 @@ routing all follow. There should be no second list anywhere.
    drift check fails on a tree that `composer qa` calls clean:
 
    ```bash
-   wp i18n make-pot . languages/ai-visibility.pot \
-     --slug=ai-visibility --domain=ai-visibility \
+   wp i18n make-pot . languages/amphibee-ai-visibility.pot \
+     --slug=amphibee-ai-visibility --domain=amphibee-ai-visibility \
      --exclude=vendor,tests,build,node_modules \
      --headers='{"Report-Msgid-Bugs-To":"https://github.com/Pollora/AiVisibility/issues","Last-Translator":"Pollora","Language-Team":"Pollora"}'
    ```

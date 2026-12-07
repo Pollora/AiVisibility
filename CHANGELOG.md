@@ -8,6 +8,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ## Unreleased
 
 - Development only: `antecedent/patchwork` 2.2.6 or later is required (it holds antecedent/patchwork#235), so that a mutation score is not computed from broken test runs.
+- Development only: static analysis uses `php-stubs/wp-cli-stubs` 3.0, which types `WP_CLI::error()` as never returning; the unreachable `return` statements after it are gone.
 
 ## 1.3.3
 

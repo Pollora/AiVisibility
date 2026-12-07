@@ -78,8 +78,6 @@ class GenerateCommand
                 $type,
                 implode(', ', Artifact::slugs()),
             ));
-
-            return;
         }
 
         $content = $artifact->generate();
@@ -96,8 +94,6 @@ class GenerateCommand
                 $artifact->value,
                 Plugin::uploadDir() ?? 'the uploads directory',
             ));
-
-            return;
         }
 
         \WP_CLI::success(sprintf(
@@ -152,8 +148,6 @@ class GenerateCommand
     {
         if ($dryRun) {
             \WP_CLI::error('--dry-run is not supported with "all". Use a specific file type.');
-
-            return;
         }
 
         \WP_CLI::log('Regenerating all AI visibility files…');
@@ -166,8 +160,6 @@ class GenerateCommand
                 implode(', ', $failed),
                 Plugin::uploadDir() ?? 'the uploads directory',
             ));
-
-            return;
         }
 
         \WP_CLI::success('All files regenerated in ' . (Plugin::uploadDir() ?? '?'));

@@ -130,6 +130,15 @@ ok 'wp ai-visibility generate all succeeded'
 "${WP[@]}" ai-visibility status > /dev/null
 ok 'wp ai-visibility status succeeded'
 
+# WP_CLI::error() has to halt the command: nothing in it returns after the call.
+if output=$("${WP[@]}" ai-visibility generate all --dry-run 2>&1); then
+    ko 'generate all --dry-run is refused' 'the command exited 0'
+elif [[ "$output" == *'Regenerating'* ]]; then
+    ko 'generate all --dry-run is refused' 'the command went on after the error'
+else
+    ok 'generate all --dry-run is refused and generates nothing'
+fi
+
 # ---------------------------------------------------------------------------
 section 'llms.txt endpoints'
 # ---------------------------------------------------------------------------

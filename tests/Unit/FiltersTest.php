@@ -36,6 +36,17 @@ describe('Filters::string', function (): void {
     });
 });
 
+describe('Filters::array', function (): void {
+    it('passes extra arguments given by name to the filter by position, as WordPress reads only positional ones', function (): void {
+        MonkeyFilters\expectApplied('ai_visibility_links')
+            ->once()
+            ->with(['a'], 'one', 'two')
+            ->andReturn(['b']);
+
+        expect(Filters::array('ai_visibility_links', ['a'], first: 'one', second: 'two'))->toBe(['b']);
+    });
+});
+
 describe('Filters::metaLines', function (): void {
     it('keeps string and numeric values, keyed by name', function (): void {
         MonkeyFilters\expectApplied('ai_visibility_markdown_meta')->once()->andReturn([

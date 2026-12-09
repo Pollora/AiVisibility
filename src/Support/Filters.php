@@ -22,7 +22,7 @@ final class Filters
      */
     public static function string(string $hook, string $value, mixed ...$args): string
     {
-        $filtered = apply_filters($hook, $value, ...$args);
+        $filtered = apply_filters($hook, $value, ...array_values($args));
 
         return is_string($filtered) ? $filtered : $value;
     }
@@ -35,7 +35,7 @@ final class Filters
      */
     public static function metaLines(string $hook, mixed ...$args): array
     {
-        $filtered = apply_filters($hook, [], ...$args);
+        $filtered = apply_filters($hook, [], ...array_values($args));
 
         if (!is_array($filtered)) {
             return [];
@@ -71,7 +71,7 @@ final class Filters
      */
     public static function array(string $hook, array $value, mixed ...$args): array
     {
-        $filtered = apply_filters($hook, $value, ...$args);
+        $filtered = apply_filters($hook, $value, ...array_values($args));
 
         return is_array($filtered) ? $filtered : $value;
     }

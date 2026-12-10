@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "54ffe06602515bdf26f33994ffa404bd",
+    "content-hash": "5cdac820aeef8637f556d276fe6875f1",
     "packages": [],
     "packages-dev": [
         {
@@ -2888,16 +2888,16 @@
         },
         {
             "name": "pollora/harness",
-            "version": "v0.1.49",
+            "version": "v0.1.51",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Pollora/harness.git",
-                "reference": "8906521b788b0f1e67d32a13abcd578f825cd2df"
+                "reference": "d26bd0279a8f611d9d4e33fd834f8b80df0ddd1a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Pollora/harness/zipball/8906521b788b0f1e67d32a13abcd578f825cd2df",
-                "reference": "8906521b788b0f1e67d32a13abcd578f825cd2df",
+                "url": "https://api.github.com/repos/Pollora/harness/zipball/d26bd0279a8f611d9d4e33fd834f8b80df0ddd1a",
+                "reference": "d26bd0279a8f611d9d4e33fd834f8b80df0ddd1a",
                 "shasum": ""
             },
             "require": {
@@ -2955,10 +2955,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Pollora/harness/issues",
-                "source": "https://github.com/Pollora/harness/tree/v0.1.49"
+                "source": "https://github.com/Pollora/harness/tree/v0.1.51"
             },
-            "time": "2026-12-10T09:44:34+00:00",
-            "published-time": "2026-12-10T09:44:45+00:00"
+            "time": "2026-12-10T13:09:51+00:00",
+            "published-time": "2026-12-10T13:10:04+00:00"
         },
         {
             "name": "psr/container",

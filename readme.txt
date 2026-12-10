@@ -4,7 +4,7 @@ Tags: llms-txt, ai, markdown, seo, robots-txt
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 1.3.3
+Stable tag: 1.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -171,6 +171,10 @@ that keep a plugin like this one out of your error log.
 
 == Changelog ==
 
+= 1.3.4 =
+
+* Development only: no change to what the plugin does on a site. The code is checked against the WordPress 7.2 stubs (filter arguments passed by position) and the WP-CLI 3.0 stubs.
+
 = 1.3.3 =
 
 * Fixed: the fallback notice added in 1.3.2 shipped in English only. It is now translated in all six bundled languages.
@@ -217,6 +221,9 @@ that keep a plugin like this one out of your error log.
 * Description and noindex detection for The SEO Framework, Yoast SEO, Rank Math and SEOPress.
 
 == Upgrade Notice ==
+
+= 1.3.4 =
+Development only. Nothing to do after updating.
 
 = 1.3.3 =
 Translations only. Nothing to do after updating.

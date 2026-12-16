@@ -5,8 +5,8 @@ Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.3
 Stable tag: 1.3.4
-License: GPLv2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
+License: MIT
+License URI: https://opensource.org/license/mit
 
 Publishes llms.txt, a Markdown twin of every page, AI crawler directives and discovery files, so AI engines can read your site properly.
 

@@ -2,7 +2,7 @@
     "name": "pollora/ai-visibility",
     "description": "Maximize WordPress site visibility for AI engines (LLMs, AI search, AI agents)",
     "type": "wordpress-plugin",
-    "license": "GPL-2.0-or-later",
+    "license": "MIT",
     "keywords": [
         "wordpress",
         "wordpress-plugin",

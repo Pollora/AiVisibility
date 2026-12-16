@@ -1,5 +1,5 @@
 # Copyright (C) 2026 AmphiBee
-# This file is distributed under the GPL-2.0-or-later.
+# This file is distributed under the MIT.
 msgid ""
 msgstr ""
 "Project-Id-Version: AmphiBee AI Visibility 1.3.4\n"

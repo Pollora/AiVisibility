@@ -7,6 +7,7 @@ namespace Pollora\AiVisibility\Tests;
 use Brain\Monkey;
 use Brain\Monkey\Functions;
 use PHPUnit\Framework\TestCase as BaseTestCase;
+use Pollora\AiVisibility\Provider;
 
 /**
  * Base case for the unit suite: Brain Monkey up, plus the handful of WordPress
@@ -27,6 +28,7 @@ abstract class TestCase extends BaseTestCase
         Monkey\setUp();
 
         $this->optionValues = [];
+        Provider::forget();
 
         $this->stubEscaping();
         $this->stubOptions();
@@ -37,6 +39,7 @@ abstract class TestCase extends BaseTestCase
     protected function tearDown(): void
     {
         Monkey\tearDown();
+        Provider::forget();
         \Mockery::close();
         parent::tearDown();
     }

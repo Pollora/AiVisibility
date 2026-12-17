@@ -100,17 +100,20 @@ describe('version consistency', function (): void {
 });
 
 describe('plugin constants', function () use ($root): void {
-    it('keeps the test fixture in step with the real constants', function (string $name, string $expected) use ($root): void {
+    it('keeps the test fixture in step with the real constants', function () use ($root): void {
         $source = (string) file_get_contents($root . '/ai-visibility.php');
+        $fixture = (string) file_get_contents($root . '/tests/Fixtures/plugin-constants.php');
 
-        preg_match("/const {$name} = '([^']+)'/", $source, $matches);
+        preg_match("/const VERSION = '([^']+)'/", $source, $real);
+        preg_match("/'\\\\VERSION', '([^']+)'/", $fixture, $mirrored);
 
-        expect($matches[1] ?? null)->toBe($expected);
-    })->with([
-        ['OPTION_KEY', 'ai_visibility_settings'],
-        ['UPLOAD_DIR', 'ai-visibility'],
-        ['CRON_HOOK', 'ai_visibility_regenerate'],
-    ]);
+        expect($mirrored[1] ?? null)->toBe($real[1] ?? 'missing');
+    });
+
+    it('declares no constant for a name the library now owns', function () use ($root): void {
+        expect((string) file_get_contents($root . '/ai-visibility.php'))
+            ->not->toMatch('/^const (OPTION_KEY|UPLOAD_DIR|CRON_HOOK) =/m');
+    });
 
     it('uninstalls exactly the options the plugin creates', function () use ($root): void {
         $uninstall = (string) file_get_contents($root . '/uninstall.php');
@@ -140,7 +143,12 @@ describe('composer metadata', function (): void {
     });
 
     it('keeps every quality tool in require-dev, never in require', function (): void {
-        expect(array_keys($this->composer['require']))->toBe(['php']);
+        expect(array_keys($this->composer['require']))->toBe(['php', 'pollora/ai-visibility-core']);
+    });
+
+    it('requires the engine library from Packagist, with no repository of its own', function (): void {
+        expect($this->composer['require']['pollora/ai-visibility-core'])->toBe('^0.1')
+            ->and($this->composer)->not->toHaveKey('repositories');
     });
 });
 
@@ -155,6 +163,11 @@ describe('shipped files', function () use ($root): void {
 
     it('carries a licence file', function () use ($root): void {
         expect($root . '/LICENSE')->toBeReadableFile();
+    });
+
+    it('requires the library bootstrap so the newest bundled copy serves every plugin', function () use ($root): void {
+        expect((string) file_get_contents($root . '/ai-visibility.php'))
+            ->toContain("require_once __DIR__ . '/vendor/pollora/ai-visibility-core/bootstrap.php'");
     });
 
     it('ships a translation template at the advertised Domain Path', function () use ($root): void {

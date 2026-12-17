@@ -119,3 +119,47 @@ jobs:
             exit 1
           fi
           echo 'All actions are pinned to a tag.'
+
+  # ---------------------------------------------------------------------------
+  # The engine is a library. What it publishes, and the escaping and the
+  # privacy rules of what it publishes (password-protected and noindex posts
+  # stay out), are checked by that library's own CI. What remains to guard
+  # here is that the plugin still uses it, and that a copy of the engine did
+  # not creep back into src/. A job that stops finding what it looks at must
+  # fail, not pass on nothing.
+  # ---------------------------------------------------------------------------
+  engine-library:
+    name: The engine comes from the library
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: The plugin sets the library up and requires it
+        run: |
+          test -f src/Provider.php || {
+            echo '::error::src/Provider.php is missing: the library is no longer set up here'
+            exit 1
+          }
+
+          grep -q '"pollora/ai-visibility-core"' composer.json || {
+            echo '::error::composer.json no longer requires pollora/ai-visibility-core'
+            exit 1
+          }
+
+          echo 'The library is required and set up.'
+
+      - name: No copy of the engine in src/
+        run: |
+          for moved in Generator Endpoint RobotsTxt Cache Abilities; do
+            if [[ -e "src/${moved}" ]]; then
+              echo "::error::src/${moved} is back: it belongs to pollora/ai-visibility-core"
+              exit 1
+            fi
+          done
+
+          if grep -rnE "add_rewrite_rule|WP_Query|register_rest_route|wp_register_ability" src/ cli/; then
+            echo '::error::engine code appears in the plugin: it belongs to pollora/ai-visibility-core'
+            exit 1
+          fi
+
+          echo 'The engine is the library.'

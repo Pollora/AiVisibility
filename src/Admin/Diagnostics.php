@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace Pollora\AiVisibility\Admin;
 
-use Pollora\AiVisibility\Artifact;
-use Pollora\AiVisibility\Plugin;
-use Pollora\AiVisibility\Support\FileStore;
+use Pollora\AiVisibility\Provider;
+use Pollora\AiVisibilityCore\Artifact;
 
 /**
  * The checks the dashboard reports on.
@@ -80,7 +79,7 @@ final class Diagnostics
      */
     private static function uploads(): array
     {
-        $directory = Plugin::uploadDir();
+        $directory = Provider::library()->uploads()->directory();
 
         return [
             'id' => 'uploads',
@@ -117,7 +116,7 @@ final class Diagnostics
         $missing = [];
 
         foreach (Artifact::cases() as $artifact) {
-            if (FileStore::stat($artifact) === null) {
+            if (Provider::library()->store()->stat($artifact) === null) {
                 $missing[] = $artifact->value;
             }
         }

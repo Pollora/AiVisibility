@@ -19,28 +19,21 @@ arch('classes are final unless there is a reason not to be')
         'Pollora\AiVisibility\CLI\GenerateCommand',
     ]);
 
-arch('generators depend on no other layer')
-    ->expect('Pollora\AiVisibility\Generator')
-    ->not->toUse([
-        'Pollora\AiVisibility\Admin',
-        'Pollora\AiVisibility\Cache',
-        'Pollora\AiVisibility\CLI',
+arch('the provider stays a thin shell around the library')
+    ->expect('Pollora\AiVisibility\Provider')
+    ->toOnlyUse([
+        'Pollora\AiVisibilityCore\AiVisibility',
+        'Pollora\AiVisibilityCore\Configuration',
     ]);
 
-arch('the admin screen is never loaded on the front end path')
-    ->expect('Pollora\AiVisibility\Admin')
-    ->not->toBeUsedIn([
-        'Pollora\AiVisibility\Endpoint',
-        'Pollora\AiVisibility\Generator',
-        'Pollora\AiVisibility\RobotsTxt',
-    ]);
-
-arch('support helpers stay dependency-free')
-    ->expect('Pollora\AiVisibility\Support\Filters')
+arch('the plugin carries none of the engine the library now holds')
+    ->expect('Pollora\AiVisibility')
     ->not->toUse([
-        'Pollora\AiVisibility\Admin',
-        'Pollora\AiVisibility\Endpoint',
-        'Pollora\AiVisibility\Generator',
+        'WP_Query',
+        'file_put_contents',
+        'wp_schedule_single_event',
+        'register_rest_route',
+        'add_rewrite_rule',
     ]);
 
 arch('nothing debugs in production code')
@@ -61,8 +54,4 @@ arch('no unserialize on anything that could come from a request')
 
 arch('no outbound HTTP: the plugin describes the site, it does not call home')
     ->expect(['curl_init', 'file_get_contents', 'fsockopen', 'wp_remote_get', 'wp_remote_post'])
-    ->not->toBeUsed()
-    ->ignoring([
-        // FileStore reads the plugin's own cache files from disk.
-        'Pollora\AiVisibility\Support\FileStore',
-    ]);
+    ->not->toBeUsed();

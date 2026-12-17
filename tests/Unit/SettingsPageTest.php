@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Brain\Monkey\Functions;
 use Pollora\AiVisibility\Admin\SettingsPage;
-use Pollora\AiVisibility\Plugin;
+use Pollora\AiVisibilityCore\Settings;
 
 beforeEach(function (): void {
     $this->page = new SettingsPage();
@@ -18,11 +18,11 @@ describe('sanitize', function (): void {
     it('produces the canonical settings shape whatever the form posted', function (): void {
         $sanitized = $this->page->sanitize([]);
 
-        expect(array_keys($sanitized))->toBe(array_keys(Plugin::defaultSettings()));
+        expect(array_keys($sanitized))->toBe(array_keys(Settings::defaults()));
     });
 
     it('falls back to the defaults when the input is not an array', function (mixed $input): void {
-        expect($this->page->sanitize($input))->toBe(Plugin::defaultSettings());
+        expect($this->page->sanitize($input))->toBe(Settings::defaults());
     })->with(['a string', 42, null, true]);
 
     it('treats an absent checkbox as off, as HTML forms do', function (): void {
@@ -102,7 +102,7 @@ describe('sanitize', function (): void {
             'identity_email' => 'hi@example.test',
         ]);
 
-        expect(Plugin::normalize($sanitized))->toBe($sanitized);
+        expect(Settings::normalize($sanitized))->toBe($sanitized);
     });
 });
 
@@ -222,7 +222,7 @@ describe('render', function (): void {
     it('carries an input for every stored setting', function (): void {
         $markup = ($this->markup)();
 
-        foreach (array_keys(Plugin::defaultSettings()) as $key) {
+        foreach (array_keys(Settings::defaults()) as $key) {
             expect($markup)->toContain('ai_visibility_settings[' . $key . ']');
         }
     });

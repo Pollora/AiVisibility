@@ -4,7 +4,7 @@ Tags: llms-txt, ai, markdown, seo, robots-txt
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 1.3.5
+Stable tag: 2.0.0
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -171,6 +171,11 @@ that keep a plugin like this one out of your error log.
 
 == Changelog ==
 
+= 2.0.0 =
+
+* The engine now comes from the pollora/ai-visibility-core library, so Bedrock and Pollora projects can publish the same files without the plugin. Settings, generated files, URLs, schedule and filters are unchanged: a site that upgrades keeps them.
+* Changed: the PHP classes of the generators, endpoints and abilities moved out of Pollora\AiVisibility into Pollora\AiVisibilityCore. Code that called them directly must use the library.
+
 = 1.3.5 =
 
 * Changed: AI Visibility is now released under the MIT License instead of GPL-2.0-or-later. MIT is GPL-compatible, and versions already published keep their GPL licence. Nothing changes in what the plugin does on a site.
@@ -225,6 +230,9 @@ that keep a plugin like this one out of your error log.
 * Description and noindex detection for The SEO Framework, Yoast SEO, Rank Math and SEOPress.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+Nothing to do after updating: settings and generated files are kept. Code that called the plugin's PHP classes directly must use pollora/ai-visibility-core.
 
 = 1.3.5 =
 Licence change only (now MIT). Nothing to do after updating.

@@ -7,6 +7,16 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## Unreleased
 
+## 2.0.0
+
+The engine now lives in [`pollora/ai-visibility-core`](https://github.com/Pollora/ai-visibility-core), so a classic WordPress, a Bedrock project or a Pollora project can publish the same files without this plugin. The plugin keeps the administration screen, the WP-CLI command and the uninstaller. What a site stores and serves is unchanged: the settings option, the `ai-visibility` uploads folder, the cron hook, the Markdown transients, the URLs and the eight `ai_visibility_*` filters keep their names, so a site that upgrades keeps its settings and its generated files.
+
+### Changed
+
+- **BREAKING**: the classes of `Pollora\AiVisibility\Generator`, `Endpoint`, `RobotsTxt`, `Cache` and `Abilities`, `Support\FileStore`, `Support\Filters` and `Artifact` moved to `Pollora\AiVisibilityCore`. The settings helpers of `Pollora\AiVisibility\Plugin` (`settings()`, `normalize()`, `defaultSettings()`, `uploadDir()`, `filePath()`, the `MIN_POSTS_PER_TYPE` and `MAX_POSTS_PER_TYPE` constants) are now `Settings`, `Uploads` and `AiVisibility` of the library; `Pollora\AiVisibility\Provider::library()` gives the instance this plugin runs.
+- **BREAKING**: the namespaced constants `OPTION_KEY`, `UPLOAD_DIR` and `CRON_HOOK` are gone; `Provider::names()` carries the same names.
+- The ability descriptions and the other strings of the engine are translated by the library; the plugin's catalogues keep the strings of its own screens.
+
 ## 1.3.5
 
 ### Changed

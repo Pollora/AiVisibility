@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 namespace Pollora\AiVisibility\Admin;
 
-use Pollora\AiVisibility\Artifact;
-use Pollora\AiVisibility\Cache\Invalidation;
-use Pollora\AiVisibility\Plugin;
-use Pollora\AiVisibility\Support\FileStore;
+use Pollora\AiVisibility\Provider;
+use Pollora\AiVisibilityCore\Artifact;
+use Pollora\AiVisibilityCore\Settings;
 
-use const Pollora\AiVisibility\OPTION_KEY;
 use const Pollora\AiVisibility\VERSION;
 
 /**
@@ -128,10 +126,10 @@ final class SettingsPage
 
     public function registerSettings(): void
     {
-        register_setting(self::SLUG, OPTION_KEY, [
+        register_setting(self::SLUG, Provider::library()->settings()->optionName(), [
             'type' => 'array',
             'sanitize_callback' => [$this, 'sanitize'],
-            'default' => Plugin::defaultSettings(),
+            'default' => Settings::defaults(),
         ]);
     }
 
@@ -143,10 +141,10 @@ final class SettingsPage
     public function sanitize(mixed $input): array
     {
         if (!is_array($input)) {
-            return Plugin::defaultSettings();
+            return Settings::defaults();
         }
 
-        return Plugin::normalize([
+        return Settings::normalize([
             'enable_llms_txt' => !empty($input['enable_llms_txt']),
             'enable_markdown' => !empty($input['enable_markdown']),
             'enable_robots' => !empty($input['enable_robots']),
@@ -154,7 +152,7 @@ final class SettingsPage
             'enable_abilities' => !empty($input['enable_abilities']),
             'post_types' => self::sanitizePostTypes($input['post_types'] ?? []),
             'site_description' => sanitize_textarea_field(self::asString($input['site_description'] ?? '')),
-            'posts_per_type' => $input['posts_per_type'] ?? Plugin::defaultSettings()['posts_per_type'],
+            'posts_per_type' => $input['posts_per_type'] ?? Settings::defaults()['posts_per_type'],
             'crawlers_allow' => self::sanitizeCrawlerList($input['crawlers_allow'] ?? ''),
             'crawlers_block' => self::sanitizeCrawlerList($input['crawlers_block'] ?? ''),
             'identity_email' => sanitize_email(self::asString($input['identity_email'] ?? '')),
@@ -164,7 +162,7 @@ final class SettingsPage
 
     public function render(): void
     {
-        $settings = Plugin::settings();
+        $settings = Provider::library()->settings()->get();
         $active = self::activePanel();
 
         printf('<div class="wrap aivis" data-active-panel="%s">', esc_attr($active));
@@ -210,7 +208,7 @@ final class SettingsPage
 
         check_ajax_referer(self::NONCE_ACTION);
 
-        $failed = (new Invalidation())->regenerateAll();
+        $failed = Provider::library()->regenerate();
 
         if ($failed !== []) {
             wp_send_json_error([
@@ -391,7 +389,7 @@ final class SettingsPage
 
     private function renderArtifactCard(Artifact $artifact): void
     {
-        $stat = FileStore::stat($artifact);
+        $stat = Provider::library()->store()->stat($artifact);
 
         printf(
             '<article class="aivis-file%1$s">'
@@ -538,9 +536,9 @@ final class SettingsPage
             'posts_per_type',
             __('Entries per post type', 'amphibee-ai-visibility'),
             __('An upper bound per type, so llms.txt stays readable on a large site.', 'amphibee-ai-visibility'),
-            is_numeric($settings['posts_per_type']) ? (int) $settings['posts_per_type'] : Plugin::defaultSettings()['posts_per_type'],
-            Plugin::MIN_POSTS_PER_TYPE,
-            Plugin::MAX_POSTS_PER_TYPE,
+            is_numeric($settings['posts_per_type']) ? (int) $settings['posts_per_type'] : Settings::defaults()['posts_per_type'],
+            Settings::MIN_POSTS_PER_TYPE,
+            Settings::MAX_POSTS_PER_TYPE,
         );
 
         echo '</section>';

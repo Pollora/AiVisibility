@@ -30,6 +30,12 @@ it here would put a Composer *plugin* into the tree.
 
 Then visit `Settings → AI Visibility`.
 
+The generators, the endpoints, the `robots.txt` directives, the discovery files and the abilities live in the library [`pollora/ai-visibility-core`](https://github.com/Pollora/ai-visibility-core), which the plugin requires. The plugin adds the administration screen, the WP-CLI command and the uninstaller, and runs the library under the names it has always used, so a site that upgrades from 1.x keeps its settings and its generated files.
+
+### Using the library without the plugin
+
+A Bedrock or Pollora project that wants the files without an administration screen can require the library alone and register it from a must-use plugin or a service provider; see [its README](https://github.com/Pollora/ai-visibility-core#readme).
+
 ### Requirements
 
 - PHP 8.3 or newer

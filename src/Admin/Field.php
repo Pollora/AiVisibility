@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Pollora\AiVisibility\Admin;
 
-use const Pollora\AiVisibility\OPTION_KEY;
+use Pollora\AiVisibility\Provider;
 
 /**
  * Form controls for the settings screen.
@@ -21,7 +21,7 @@ final class Field
      */
     public static function name(string $key, bool $multiple = false): string
     {
-        return OPTION_KEY . '[' . $key . ']' . ($multiple ? '[]' : '');
+        return Provider::library()->settings()->optionName() . '[' . $key . ']' . ($multiple ? '[]' : '');
     }
 
     /**

@@ -2,14 +2,14 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: AmphiBee AI Visibility 1.3.5\n"
+"Project-Id-Version: AmphiBee AI Visibility 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Pollora/AiVisibility/issues\n"
 "Last-Translator: Pollora\n"
 "Language-Team: Pollora\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-03T10:03:25+02:00\n"
+"POT-Creation-Date: 2026-12-17T22:36:48+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: amphibee-ai-visibility\n"
@@ -34,364 +34,329 @@ msgstr ""
 msgid "https://amphibee.fr"
 msgstr ""
 
-#: ai-visibility.php:43
+#: ai-visibility.php:49
 msgid "AI Visibility cannot find its classes. Install the plugin with Composer, or from a release zip."
 msgstr ""
 
-#: src/Abilities/Registration.php:21
-#: src/Admin/SettingsPage.php:121
-#: src/Admin/SettingsPage.php:122
-#: src/Admin/SettingsPage.php:289
-msgid "AI Visibility"
-msgstr ""
-
-#: src/Abilities/Registration.php:22
-msgid "AI discoverability and visibility tools"
-msgstr ""
-
-#: src/Abilities/Registration.php:29
-msgid "Get llms.txt"
-msgstr ""
-
-#: src/Abilities/Registration.php:30
-msgid "Returns the llms.txt content — a structured index of the site for LLMs"
-msgstr ""
-
-#: src/Abilities/Registration.php:36
-msgid "Regenerate AI files"
-msgstr ""
-
-#: src/Abilities/Registration.php:37
-msgid "Regenerates all AI visibility files (llms.txt, llms-full.txt, ai.txt, identity.json)"
-msgstr ""
-
-#: src/Abilities/Registration.php:52
-msgid "Get site summary"
-msgstr ""
-
-#: src/Abilities/Registration.php:53
-msgid "Returns a structured summary of the site for AI agents"
-msgstr ""
-
-#: src/Admin/Diagnostics.php:71
+#: src/Admin/Diagnostics.php:70
 msgid "Pretty permalinks"
 msgstr ""
 
-#: src/Admin/Diagnostics.php:73
+#: src/Admin/Diagnostics.php:72
 msgid "Rewrite rules can resolve the endpoints."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:74
+#: src/Admin/Diagnostics.php:73
 msgid "Set to anything but \"Plain\" under Settings → Permalinks, or every endpoint answers 404."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:88
+#: src/Admin/Diagnostics.php:87
 msgid "Writable cache directory"
 msgstr ""
 
-#: src/Admin/Diagnostics.php:90
+#: src/Admin/Diagnostics.php:89
 msgid "Generated files are stored in the uploads folder."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:91
+#: src/Admin/Diagnostics.php:90
 msgid "The uploads folder is not writable, so regeneration cannot store anything."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:105
+#: src/Admin/Diagnostics.php:104
 msgid "Site visible to crawlers"
 msgstr ""
 
-#: src/Admin/Diagnostics.php:107
+#: src/Admin/Diagnostics.php:106
 msgid "robots.txt carries the AI crawler directives."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:108
+#: src/Admin/Diagnostics.php:107
 msgid "\"Discourage search engines\" is on, so the AI directives are withheld from robots.txt."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:128
+#: src/Admin/Diagnostics.php:127
 msgid "Files generated"
 msgstr ""
 
-#: src/Admin/Diagnostics.php:130
+#: src/Admin/Diagnostics.php:129
 msgid "All four files are on disk."
 msgstr ""
 
 #. translators: %s: comma-separated list of file names.
-#: src/Admin/Diagnostics.php:133
+#: src/Admin/Diagnostics.php:132
 #, php-format
 msgid "Not generated yet: %s. They are built on first request, or now with the button above."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:149
+#: src/Admin/Diagnostics.php:148
 msgid "Abilities API"
 msgstr ""
 
-#: src/Admin/Diagnostics.php:151
+#: src/Admin/Diagnostics.php:150
 msgid "MCP clients can call this site through the Abilities API."
 msgstr ""
 
-#: src/Admin/Diagnostics.php:152
+#: src/Admin/Diagnostics.php:151
 msgid "Requires WordPress 6.9 or newer. Everything else works without it."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:38
-#: src/Admin/SettingsPage.php:367
+#: src/Admin/SettingsPage.php:36 src/Admin/SettingsPage.php:365
 msgid "Dashboard"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:39
+#: src/Admin/SettingsPage.php:37
 msgid "Files and health checks"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:42
-#: src/Admin/SettingsPage.php:451
+#: src/Admin/SettingsPage.php:40 src/Admin/SettingsPage.php:449
 msgid "Discovery"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:43
+#: src/Admin/SettingsPage.php:41
 msgid "What gets published"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:46
-#: src/Admin/SettingsPage.php:499
+#: src/Admin/SettingsPage.php:44 src/Admin/SettingsPage.php:497
 msgid "Content"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:47
+#: src/Admin/SettingsPage.php:45
 msgid "What goes into the files"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:50
-#: src/Admin/SettingsPage.php:557
+#: src/Admin/SettingsPage.php:48 src/Admin/SettingsPage.php:555
 msgid "AI crawlers"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:51
+#: src/Admin/SettingsPage.php:49
 msgid "Who may read the site"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:54
-#: src/Admin/SettingsPage.php:599
+#: src/Admin/SettingsPage.php:52 src/Admin/SettingsPage.php:597
 msgid "Identity"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:55
+#: src/Admin/SettingsPage.php:53
 msgid "Who publishes it"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:208
+#: src/Admin/SettingsPage.php:119 src/Admin/SettingsPage.php:120
+#: src/Admin/SettingsPage.php:287
+msgid "AI Visibility"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:206
 msgid "You are not allowed to regenerate these files."
 msgstr ""
 
 #. translators: %s: comma-separated list of file names.
-#: src/Admin/SettingsPage.php:219
+#: src/Admin/SettingsPage.php:217
 #, php-format
 msgid "Could not write: %s. Check that the uploads directory is writable."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:226
+#: src/Admin/SettingsPage.php:224
 msgid "All files regenerated."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:259
+#: src/Admin/SettingsPage.php:257
 msgid "Regenerating…"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:260
+#: src/Admin/SettingsPage.php:258
 msgid "Regeneration failed."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:261
+#: src/Admin/SettingsPage.php:259
 msgid "Copied"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:262
+#: src/Admin/SettingsPage.php:260
 msgid "Press Ctrl+C to copy"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:272
+#: src/Admin/SettingsPage.php:270
 msgid "Everything checks out"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:273
+#: src/Admin/SettingsPage.php:271
 msgid "Needs attention"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:274
+#: src/Admin/SettingsPage.php:272
 msgid "Action required"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:290
+#: src/Admin/SettingsPage.php:288
 msgid "What this site publishes for LLMs, AI search and AI agents."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:306
+#: src/Admin/SettingsPage.php:304
 msgid "Settings sections"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:343
+#: src/Admin/SettingsPage.php:341
 msgid "Files are rebuilt automatically when a tracked post is saved."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:344
+#: src/Admin/SettingsPage.php:342
 msgid "Save changes"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:368
+#: src/Admin/SettingsPage.php:366
 msgid "The files this site publishes, and whether anything is stopping them from being served."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:386
+#: src/Admin/SettingsPage.php:384
 msgid "Regenerate all files"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:413
+#: src/Admin/SettingsPage.php:411
 msgid "Size"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:415
+#: src/Admin/SettingsPage.php:413
 msgid "Updated"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:416
+#: src/Admin/SettingsPage.php:414
 msgid "Not generated"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:418
+#: src/Admin/SettingsPage.php:416
 msgid "View"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:419
+#: src/Admin/SettingsPage.php:417
 msgid "Copy URL"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:425
+#: src/Admin/SettingsPage.php:423
 msgid "Checks"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:452
+#: src/Admin/SettingsPage.php:450
 msgid "Which formats this site publishes. Turning one off removes its endpoint entirely."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:459
+#: src/Admin/SettingsPage.php:457
 msgid "llms.txt and llms-full.txt"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:460
+#: src/Admin/SettingsPage.php:458
 msgid "A structured index of the site, and one document containing every tracked page."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:465
+#: src/Admin/SettingsPage.php:463
 msgid "Markdown for every page"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:466
+#: src/Admin/SettingsPage.php:464
 msgid "Serves /any-page.md and ?format=md, and advertises it from the HTML page."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:471
+#: src/Admin/SettingsPage.php:469
 msgid "AI directives in robots.txt"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:472
+#: src/Admin/SettingsPage.php:470
 msgid "Adds an explicit Allow or Disallow block per AI crawler."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:477
+#: src/Admin/SettingsPage.php:475
 msgid "Discovery files"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:478
+#: src/Admin/SettingsPage.php:476
 msgid "Publishes ai.txt and identity.json under /.well-known/ and /ai-discovery/."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:483
+#: src/Admin/SettingsPage.php:481
 msgid "MCP abilities"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:484
+#: src/Admin/SettingsPage.php:482
 msgid "Lets an MCP client query this site directly. Requires WordPress 6.9 or newer."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:500
+#: src/Admin/SettingsPage.php:498
 msgid "What goes into the generated files, and how much of it."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:505
+#: src/Admin/SettingsPage.php:503
 msgid "How to describe this site"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:506
+#: src/Admin/SettingsPage.php:504
 msgid "What the site is, who it serves, what it covers. Appears at the top of llms.txt, ai.txt and identity.json. Left empty, the WordPress tagline is used."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:509
+#: src/Admin/SettingsPage.php:507
 msgid "A small design studio building websites and brand identities for independent shops and restaurants."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:515
+#: src/Admin/SettingsPage.php:513
 msgid "Post types to publish"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:516
+#: src/Admin/SettingsPage.php:514
 msgid "Only public post types are listed. Attachments are never included."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:539
+#: src/Admin/SettingsPage.php:537
 msgid "Entries per post type"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:540
+#: src/Admin/SettingsPage.php:538
 msgid "An upper bound per type, so llms.txt stays readable on a large site."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:558
+#: src/Admin/SettingsPage.php:556
 msgid "One crawler name per line. These become User-agent blocks in robots.txt."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:565
+#: src/Admin/SettingsPage.php:563
 msgid "Allowed"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:566
+#: src/Admin/SettingsPage.php:564
 msgid "Crawlers that answer questions and cite sources. Allowing them is how the site gets quoted."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:574
+#: src/Admin/SettingsPage.php:572
 msgid "Blocked"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:575
+#: src/Admin/SettingsPage.php:573
 msgid "Crawlers that collect training data without attribution."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:585
+#: src/Admin/SettingsPage.php:583
 msgid "A crawler named in neither list is not mentioned in robots.txt at all, and follows whatever your general rules say."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:600
+#: src/Admin/SettingsPage.php:598
 msgid "Who is behind the site. Published in identity.json as a schema.org Organization."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:612
+#: src/Admin/SettingsPage.php:610
 msgid "Contact email"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:613
+#: src/Admin/SettingsPage.php:611
 msgid "Where an AI agent or its operator should write. Defaults to the site administrator."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:620
+#: src/Admin/SettingsPage.php:618
 msgid "Profiles elsewhere"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:621
+#: src/Admin/SettingsPage.php:619
 msgid "One URL per line. Published as sameAs, which is how an engine confirms two profiles are the same organisation."
 msgstr ""
 
 #. translators: %s: number of published entries.
-#: src/Admin/SettingsPage.php:667
+#: src/Admin/SettingsPage.php:665
 #, php-format
 msgid "%s published"
 msgid_plural "%s published"

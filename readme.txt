@@ -4,7 +4,7 @@ Tags: llms-txt, ai, markdown, seo, robots-txt
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 1.3.4
+Stable tag: 1.3.5
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -171,6 +171,10 @@ that keep a plugin like this one out of your error log.
 
 == Changelog ==
 
+= 1.3.5 =
+
+* Changed: AI Visibility is now released under the MIT License instead of GPL-2.0-or-later. MIT is GPL-compatible, and versions already published keep their GPL licence. Nothing changes in what the plugin does on a site.
+
 = 1.3.4 =
 
 * Development only: no change to what the plugin does on a site. The code is checked against the WordPress 7.2 stubs (filter arguments passed by position) and the WP-CLI 3.0 stubs.
@@ -221,6 +225,9 @@ that keep a plugin like this one out of your error log.
 * Description and noindex detection for The SEO Framework, Yoast SEO, Rank Math and SEOPress.
 
 == Upgrade Notice ==
+
+= 1.3.5 =
+Licence change only (now MIT). Nothing to do after updating.
 
 = 1.3.4 =
 Development only. Nothing to do after updating.

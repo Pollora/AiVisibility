@@ -7,6 +7,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## Unreleased
 
+## 1.3.5
+
 ### Changed
 
 - AI Visibility is now released under the MIT License instead of GPL-2.0-or-later, matching the Pollora framework and `pollora/abilities`. MIT is GPL-compatible. Versions already published keep their GPL licence.

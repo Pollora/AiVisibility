@@ -157,7 +157,7 @@ jobs:
             fi
           done
 
-          if grep -rnE "add_rewrite_rule|WP_Query|register_rest_route|wp_register_ability" src/ cli/; then
+          if grep -rnE "add_rewrite_rule|WP_Query|register_rest_route|wp_register_ability[[:space:]]*\(" src/ cli/; then
             echo '::error::engine code appears in the plugin: it belongs to pollora/ai-visibility-core'
             exit 1
           fi

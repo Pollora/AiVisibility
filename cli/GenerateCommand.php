@@ -14,10 +14,8 @@ namespace Pollora\AiVisibility\CLI;
 // WordPress.
 defined('ABSPATH') || exit;
 
-use Pollora\AiVisibility\Artifact;
-use Pollora\AiVisibility\Cache\Invalidation;
-use Pollora\AiVisibility\Plugin;
-use Pollora\AiVisibility\Support\FileStore;
+use Pollora\AiVisibility\Provider;
+use Pollora\AiVisibilityCore\Artifact;
 
 /**
  * Manage AI visibility files (llms.txt, llms-full.txt, ai.txt, identity.json).
@@ -80,7 +78,8 @@ class GenerateCommand
             ));
         }
 
-        $content = $artifact->generate();
+        $library = Provider::library();
+        $content = $library->generate($artifact);
 
         if ($dryRun) {
             \WP_CLI::log($content);
@@ -88,11 +87,11 @@ class GenerateCommand
             return;
         }
 
-        if (!FileStore::write($artifact, $content)) {
+        if (!$library->store()->write($artifact, $content)) {
             \WP_CLI::error(sprintf(
                 'Could not write %s. Check that %s is writable.',
                 $artifact->value,
-                Plugin::uploadDir() ?? 'the uploads directory',
+                $library->uploads()->directory() ?? 'the uploads directory',
             ));
         }
 
@@ -100,7 +99,7 @@ class GenerateCommand
             '%s generated (%s bytes) → %s',
             $artifact->value,
             number_format(strlen($content)),
-            (string) Plugin::filePath($artifact->value),
+            (string) $library->uploads()->path($artifact->value),
         ));
     }
 
@@ -118,10 +117,11 @@ class GenerateCommand
      */
     public function status(array $args, array $assocArgs): void
     {
+        $library = Provider::library();
         $items = [];
 
         foreach (Artifact::cases() as $artifact) {
-            $stat = FileStore::stat($artifact);
+            $stat = $library->store()->stat($artifact);
 
             $items[] = [
                 'File' => $artifact->value,
@@ -133,12 +133,12 @@ class GenerateCommand
 
         \WP_CLI\Utils\format_items('table', $items, ['File', 'Size', 'Modified', 'Status']);
 
-        $lastGenerated = get_option('ai_visibility_last_generated', 0);
-        if (is_numeric($lastGenerated) && (int) $lastGenerated > 0) {
-            \WP_CLI::log('Last regeneration: ' . (string) wp_date('Y-m-d H:i:s', (int) $lastGenerated));
+        $lastGenerated = $library->lastGenerated();
+        if ($lastGenerated > 0) {
+            \WP_CLI::log('Last regeneration: ' . (string) wp_date('Y-m-d H:i:s', $lastGenerated));
         }
 
-        $settings = Plugin::settings();
+        $settings = $library->settings()->get();
         \WP_CLI::log('');
         \WP_CLI::log('Tracked post types: ' . (implode(', ', $settings['post_types']) ?: '(none)'));
         \WP_CLI::log('Posts per type limit: ' . $settings['posts_per_type']);
@@ -152,17 +152,18 @@ class GenerateCommand
 
         \WP_CLI::log('Regenerating all AI visibility files…');
 
-        $failed = (new Invalidation())->regenerateAll();
+        $library = Provider::library();
+        $failed = $library->regenerate();
 
         if ($failed !== []) {
             \WP_CLI::error(sprintf(
                 'Could not write: %s. Check that %s is writable.',
                 implode(', ', $failed),
-                Plugin::uploadDir() ?? 'the uploads directory',
+                $library->uploads()->directory() ?? 'the uploads directory',
             ));
         }
 
-        \WP_CLI::success('All files regenerated in ' . (Plugin::uploadDir() ?? '?'));
+        \WP_CLI::success('All files regenerated in ' . ($library->uploads()->directory() ?? '?'));
     }
 }
 

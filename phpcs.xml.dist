@@ -115,10 +115,8 @@
         <severity>0</severity>
     </rule>
 
-    <!-- Endpoints emit plain text and JSON, not HTML. Escaping is applied at
-         generation time; these files intentionally echo raw bodies. -->
+    <!-- The WP-CLI command prints plain text to a terminal, not HTML. -->
     <rule ref="WordPress.Security.EscapeOutput">
-        <exclude-pattern>*/src/Endpoint/*</exclude-pattern>
         <exclude-pattern>*/cli/*</exclude-pattern>
     </rule>
 
@@ -127,17 +125,5 @@
          error. Enums are PHP 8.1 and this plugin requires 8.3. -->
     <rule ref="PHPCompatibility.Variables.ForbiddenThisUseContexts.OutsideObjectContext">
         <severity>0</severity>
-    </rule>
-
-    <!-- Applying a *core* hook is not the same as inventing one. The plugin's
-         own hooks are all prefixed; `the_content` is WordPress's. -->
-    <rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound">
-        <exclude-pattern>*/src/Generator/MarkdownConverter.php</exclude-pattern>
-    </rule>
-
-    <!-- Support\Filters is a typed wrapper around apply_filters(); the hook name
-         is necessarily a variable. Its callers pass prefixed literals. -->
-    <rule ref="WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound">
-        <exclude-pattern>*/src/Support/Filters.php</exclude-pattern>
     </rule>
 </ruleset>

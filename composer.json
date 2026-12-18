@@ -25,7 +25,8 @@
         }
     ],
     "require": {
-        "php": ">=8.3"
+        "php": ">=8.3",
+        "pollora/ai-visibility-core": "^0.1"
     },
     "require-dev": {
         "antecedent/patchwork": "^2.2.6",

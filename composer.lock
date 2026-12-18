@@ -4,8 +4,73 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b0aa30f02302686f654e7c3dc31600c9",
-    "packages": [],
+    "content-hash": "36d59273d1c4f134766a10a3e987d368",
+    "packages": [
+        {
+            "name": "pollora/ai-visibility-core",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Pollora/ai-visibility-core.git",
+                "reference": "b92da075f1bb34c9b47475799de3b21c10f6d096"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Pollora/ai-visibility-core/zipball/b92da075f1bb34c9b47475799de3b21c10f6d096",
+                "reference": "b92da075f1bb34c9b47475799de3b21c10f6d096",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.3"
+            },
+            "require-dev": {
+                "antecedent/patchwork": "^2.2.6",
+                "brain/monkey": "^2.6",
+                "laravel/pint": "^1.22",
+                "mockery/mockery": "^1.6",
+                "pestphp/pest": "^3.8",
+                "phpstan/phpstan": "^2.1",
+                "pollora/harness": "^0.1.53",
+                "szepeviktor/phpstan-wordpress": "^2.0"
+            },
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ],
+                "psr-4": {
+                    "Pollora\\AiVisibilityCore\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Amphibee",
+                    "email": "contact@amphibee.fr"
+                }
+            ],
+            "description": "Make a WordPress site readable by AI engines: llms.txt, Markdown twins, robots.txt directives, discovery files and abilities, as a library",
+            "keywords": [
+                "ai",
+                "bedrock",
+                "llm",
+                "llms-txt",
+                "markdown",
+                "mcp",
+                "seo",
+                "wordpress"
+            ],
+            "support": {
+                "issues": "https://github.com/Pollora/ai-visibility-core/issues",
+                "source": "https://github.com/Pollora/ai-visibility-core/tree/v0.1.0"
+            },
+            "time": "2026-12-17T21:27:45+00:00",
+            "published-time": "2026-12-18T06:50:22+00:00"
+        }
+    ],
     "packages-dev": [
         {
             "name": "antecedent/patchwork",
@@ -5487,5 +5552,5 @@
     "platform-overrides": {
         "php": "8.3.0"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

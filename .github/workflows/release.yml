@@ -83,9 +83,31 @@ jobs:
             --optimize-autoloader --classmap-authoritative
 
           # composer.lock is export-ignored, so the install above writes a fresh
-          # one into the build. The plugin has no runtime dependencies, which
-          # makes that file pure noise in an installed plugin directory.
+          # one into the build: noise in an installed plugin directory.
           rm -f composer.lock
+
+      - name: The autoloader must eagerly load nothing unexpected
+        working-directory: build/ai-visibility
+        run: |
+          # Learned from the MCP Adapter, whose shipped autoload_files.php loads
+          # five phpstan and phpunit files at bootstrap: enough to fatal an
+          # entire site when vendor/ is copied without the dev tree. One entry is
+          # expected: the version arbitration of pollora/ai-visibility-core, which
+          # only registers itself. Anything else should be a decision rather than
+          # a surprise found in production.
+          files='vendor/composer/autoload_files.php'
+
+          expected="/pollora/ai-visibility-core/bootstrap.php',"
+          if [[ -f "$files" ]]; then
+            unexpected=$(grep -E "^\s*'[0-9a-f]{32}' =>" "$files" | grep -vF "$expected" || true)
+            if [[ -n "$unexpected" ]]; then
+              echo "::error::${files} declares unexpected files to load at bootstrap"
+              echo "$unexpected"
+              exit 1
+            fi
+          fi
+
+          echo 'The autoloader loads nothing unexpected eagerly.'
 
       - name: Refuse to ship a development file
         run: |
@@ -98,7 +120,9 @@ jobs:
             fi
           done
 
-          for required in ai-visibility.php uninstall.php README.md LICENSE src cli assets vendor/autoload.php; do
+          # languages/ is not decoration: without the catalogues the screens render in English on a
+          # site that has translations, and the library loads its own from its languages/ folder.
+          for required in vendor/pollora/ai-visibility-core/bootstrap.php vendor/pollora/ai-visibility-core/languages ai-visibility.php uninstall.php readme.txt README.md LICENSE CHANGELOG.md src cli assets languages/amphibee-ai-visibility.pot vendor/autoload.php; do
             if [[ ! -e "$required" ]]; then
               echo "::error::${required} is missing from the build"
               failed=1

@@ -111,8 +111,10 @@ routing all follow. There should be no second list anywhere.
 - Anything a user would notice belongs in `CHANGELOG.md` under `Unreleased`.
 - User-facing strings go through `__()` with the `amphibee-ai-visibility` text domain and
   are escaped at the point of output, never before.
-- New hooks are prefixed `ai_visibility_` and go through `Support\Filters` so a
-  third-party callback returning the wrong type cannot break the site.
+- The engine (generators, endpoints, `robots.txt`, abilities and the filters they apply) lives in
+  [`pollora/ai-visibility-core`](https://github.com/Pollora/ai-visibility-core): a change to what
+  is published, or a new `ai_visibility_` hook, belongs there. This repository keeps the
+  administration screen, the WP-CLI command and the uninstaller.
 
 ## Releasing
 

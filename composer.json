@@ -26,7 +26,7 @@
     ],
     "require": {
         "php": ">=8.3",
-        "pollora/ai-visibility-core": "dev-main as 0.1.0"
+        "pollora/ai-visibility-core": "^0.1"
     },
     "require-dev": {
         "antecedent/patchwork": "^2.2.6",
@@ -99,14 +99,5 @@
         "installer-name": "ai-visibility"
     },
     "minimum-stability": "stable",
-    "prefer-stable": true,
-    "repositories": {
-        "local-core": {
-            "type": "path",
-            "url": "../../../ai-visibility-core",
-            "options": {
-                "symlink": false
-            }
-        }
-    }
+    "prefer-stable": true
 }

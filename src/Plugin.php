@@ -16,6 +16,9 @@ final class Plugin
         // Everything a visitor or a crawler reaches: endpoints, robots.txt, cache invalidation, abilities.
         Provider::library()->register();
 
+        // What WooCommerce says to AI agents about a store, in the llms.txt this plugin serves in its place.
+        (new WooCommerceGuidance())->register();
+
         // Admin
         if (is_admin()) {
             $settingsPage = new SettingsPage();

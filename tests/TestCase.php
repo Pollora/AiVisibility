@@ -161,6 +161,7 @@ abstract class TestCase extends BaseTestCase
     private function stubAbsentPlugins(): void
     {
         Functions\when('the_seo_framework')->justReturn(null);
+        Functions\when('wc_get_container')->justReturn(null);
     }
 
     private function stubSiteInfo(): void

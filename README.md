@@ -60,6 +60,11 @@ A Bedrock or Pollora project that wants the files without an administration scre
 default `location ~ /\.` rule). The discovery files are therefore also served
 from `/ai-discovery/ai.txt` and `/ai-discovery/identity.json`.
 
+On a WooCommerce store (11.4 or later), `/llms.txt` ends with what WooCommerce tells
+AI agents: the public store APIs and the policy pages. WooCommerce serves that text
+itself only when no plugin publishes the file. To leave it out, return an empty
+string from its `woocommerce_llms_txt_agentic_section` filter.
+
 Every HTML page advertises its Markdown twin, both in the head and in the
 headers, so a client that does not know the URL convention can still find it:
 

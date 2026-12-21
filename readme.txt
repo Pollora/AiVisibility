@@ -144,6 +144,12 @@ No. Files are generated when a tracked post is saved — debounced by 60 seconds
 so a burst of edits costs one pass — and served from disk afterwards. Nothing is
 generated on the fly during a visitor's request.
 
+= Does it work with the llms.txt of WooCommerce? =
+
+Yes. Since 11.4, WooCommerce serves an `/llms.txt` of its own when nothing else
+does, and steps aside when this plugin is active. What it says about the store,
+the public APIs and the policy pages, is added at the end of the file.
+
 = Which post types are included? =
 
 Posts and pages by default. Any public post type can be added from the settings

@@ -7,6 +7,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## Unreleased
 
+### Added
+
+- On a WooCommerce store (11.4 or later), `llms.txt` ends with what WooCommerce tells AI agents: the public store APIs and the policy pages. WooCommerce serves that text itself when no plugin publishes the file, and its readiness check looks for it; until now a store lost it by running AI Visibility. The file is rebuilt when WooCommerce, a policy page setting or the store's "coming soon" mode changes. To leave the text out, return an empty string from WooCommerce's own `woocommerce_llms_txt_agentic_section` filter.
+
 ## 2.0.0
 
 The engine now lives in [`pollora/ai-visibility-core`](https://github.com/Pollora/ai-visibility-core), so a classic WordPress, a Bedrock project or a Pollora project can publish the same files without this plugin. The plugin keeps the administration screen, the WP-CLI command and the uninstaller. What a site stores and serves is unchanged: the settings option, the `ai-visibility` uploads folder, the cron hook, the Markdown transients, the URLs and the eight `ai_visibility_*` filters keep their names, so a site that upgrades keeps its settings and its generated files.

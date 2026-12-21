@@ -22,6 +22,7 @@ function ai_visibility_uninstall_site(): void
     delete_option('ai_visibility_settings');
     delete_option('ai_visibility_last_generated');
     delete_option('ai_visibility_flush_rewrite');
+    delete_option('ai_visibility_store_signature');
 
     wp_clear_scheduled_hook('ai_visibility_regenerate');
 

@@ -5,9 +5,7 @@ declare(strict_types=1);
 use Automattic\WooCommerce\Internal\LlmsTxt\LlmsTxt;
 use Brain\Monkey\Functions;
 use Pollora\AiVisibility\Plugin;
-use Pollora\AiVisibility\Provider;
 use Pollora\AiVisibility\WooCommerceGuidance;
-use Pollora\AiVisibilityCore\Cache\Invalidation;
 
 require_once __DIR__ . '/../Fixtures/woocommerce.php';
 
@@ -93,39 +91,42 @@ describe('what is added to llms.txt', function (): void {
     ]);
 });
 
-describe('rebuilding the files', function (): void {
+describe('dropping an outdated file', function (): void {
     beforeEach(function (): void {
-        $this->scheduled = [];
-        $this->pending = false;
+        $this->uploads = sys_get_temp_dir() . '/ai-visibility-store-' . bin2hex(random_bytes(6));
+        $this->file = $this->uploads . '/ai-visibility/llms.txt';
+        mkdir(dirname($this->file), 0o777, true);
+        file_put_contents($this->file, 'stale');
 
-        Functions\when('wp_next_scheduled')->alias(fn (): int|false => $this->pending ? 1 : false);
-        Functions\when('wp_schedule_single_event')->alias(function (int $time, string $hook): bool {
-            $this->scheduled[] = [$time, $hook];
-
-            return true;
-        });
+        Functions\when('wp_upload_dir')->justReturn(['basedir' => $this->uploads, 'error' => false]);
+        Functions\when('wp_delete_file')->alias(static fn (string $path): bool => unlink($path));
 
         $this->guidance = new WooCommerceGuidance();
     });
 
+    afterEach(function (): void {
+        exec('rm -rf ' . escapeshellarg($this->uploads));
+    });
+
     it('happens once when the plugin meets a store', function (): void {
-        $before = time();
-
-        $this->guidance->refreshWhenStoreChanges();
         $this->guidance->refreshWhenStoreChanges();
 
-        expect($this->scheduled)->toHaveCount(1)
-            ->and($this->scheduled[0][1])->toBe(Provider::names()->cronHook)
-            ->and($this->scheduled[0][0])->toBeGreaterThanOrEqual($before + Invalidation::DEBOUNCE)
-            ->and($this->optionValues[WooCommerceGuidance::SIGNATURE_OPTION])->not->toBe('');
+        expect(is_file($this->file))->toBeFalse();
+
+        file_put_contents($this->file, 'untouched');
+        $this->guidance->refreshWhenStoreChanges();
+
+        expect(file_get_contents($this->file))->toBe('untouched');
     });
 
     it('happens when something the text depends on changes', function (string $option): void {
         $this->guidance->refreshWhenStoreChanges();
+        file_put_contents($this->file, 'stale');
+
         $this->setOption($option, 'changed');
         $this->guidance->refreshWhenStoreChanges();
 
-        expect($this->scheduled)->toHaveCount(2);
+        expect(is_file($this->file))->toBeFalse();
     })->with([
         'woocommerce_version',
         'woocommerce_terms_page_id',
@@ -135,13 +136,12 @@ describe('rebuilding the files', function (): void {
         'woocommerce_feature_ucp_enabled',
     ]);
 
-    it('does not pile up with a rebuild already planned', function (): void {
-        $this->pending = true;
+    it('remembers the store even when there is no file yet', function (): void {
+        unlink($this->file);
 
         $this->guidance->refreshWhenStoreChanges();
 
-        expect($this->scheduled)->toBe([])
-            ->and($this->optionValues)->toHaveKey(WooCommerceGuidance::SIGNATURE_OPTION);
+        expect($this->optionValues[WooCommerceGuidance::STATE_OPTION])->not->toBe('');
     });
 });
 

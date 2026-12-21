@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Pollora\AiVisibility;
 
-use Pollora\AiVisibilityCore\Cache\Invalidation;
+use Pollora\AiVisibilityCore\Artifact;
 
 /**
  * Adds to llms.txt what WooCommerce tells AI agents about a store.
@@ -22,7 +22,7 @@ final class WooCommerceGuidance
     /**
      * Where the state of the store the file was last built from is kept.
      */
-    public const string SIGNATURE_OPTION = 'ai_visibility_store_signature';
+    public const string STATE_OPTION = 'ai_visibility_store_state';
 
     private const string PROVIDER = 'Automattic\WooCommerce\Internal\LlmsTxt\LlmsTxt';
 
@@ -63,27 +63,30 @@ final class WooCommerceGuidance
     }
 
     /**
-     * Have the files rebuilt when what WooCommerce says may have changed.
+     * Drop the stored llms.txt when what WooCommerce says may have changed.
      *
-     * They are stored on disk and otherwise rebuilt when content is saved, which none of these
+     * The library builds it again on the next visit, in the language of the site. Built here, it
+     * would take the language of whoever is in the admin.
+     *
+     * The file is stored on disk and otherwise rebuilt when content is saved, which none of these
      * changes is. One comparison on admin pages covers them all, updates of either plugin included:
      * whoever changes a setting is there to see the next page load.
      */
     public function refreshWhenStoreChanges(): void
     {
-        $signature = $this->signature();
+        $state = $this->state();
 
-        if ($signature === get_option(self::SIGNATURE_OPTION, '')) {
+        if ($state === get_option(self::STATE_OPTION, '')) {
             return;
         }
 
-        $hook = Provider::names()->cronHook;
+        $path = Provider::library()->uploads()->path(Artifact::LlmsTxt->value);
 
-        if (wp_next_scheduled($hook) === false) {
-            wp_schedule_single_event(time() + Invalidation::DEBOUNCE, $hook);
+        if ($path !== null && is_file($path)) {
+            wp_delete_file($path);
         }
 
-        update_option(self::SIGNATURE_OPTION, $signature);
+        update_option(self::STATE_OPTION, $state);
     }
 
     /**
@@ -126,7 +129,7 @@ final class WooCommerceGuidance
     /**
      * A digest of what the text depends on, empty without WooCommerce.
      */
-    private function signature(): string
+    private function state(): string
     {
         if (!self::hasStore()) {
             return '';

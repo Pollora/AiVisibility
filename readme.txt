@@ -4,7 +4,7 @@ Tags: llms-txt, ai, markdown, seo, robots-txt
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -176,6 +176,10 @@ that keep a plugin like this one out of your error log.
 5. Identity: the contact address and social profiles published as a schema.org Organization in identity.json.
 
 == Changelog ==
+
+= 2.1.0 =
+
+* Added: on a WooCommerce store (11.4 or later), llms.txt ends with what WooCommerce tells AI agents about its public store APIs and policy pages.
 
 = 2.0.0 =
 

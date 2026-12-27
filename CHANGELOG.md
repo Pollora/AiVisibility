@@ -7,6 +7,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## Unreleased
 
+## 2.1.0
+
 ### Added
 
 - On a WooCommerce store (11.4 or later), `llms.txt` ends with what WooCommerce tells AI agents: the public store APIs and the policy pages. WooCommerce serves that text itself when no plugin publishes the file, and its readiness check looks for it; until now a store lost it by running AI Visibility. The file is rebuilt when WooCommerce, a policy page setting or the store's "coming soon" mode changes. To leave the text out, return an empty string from WooCommerce's own `woocommerce_llms_txt_agentic_section` filter.

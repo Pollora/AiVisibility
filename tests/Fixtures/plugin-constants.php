@@ -13,6 +13,6 @@ declare(strict_types=1);
 
 namespace Pollora\AiVisibility;
 
-defined(__NAMESPACE__ . '\VERSION') || define(__NAMESPACE__ . '\VERSION', '2.0.0');
+defined(__NAMESPACE__ . '\VERSION') || define(__NAMESPACE__ . '\VERSION', '2.1.0');
 defined(__NAMESPACE__ . '\PLUGIN_FILE') || define(__NAMESPACE__ . '\PLUGIN_FILE', dirname(__DIR__, 2) . '/ai-visibility.php');
 defined(__NAMESPACE__ . '\PLUGIN_DIR') || define(__NAMESPACE__ . '\PLUGIN_DIR', dirname(__DIR__, 2));

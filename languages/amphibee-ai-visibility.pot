@@ -2,7 +2,7 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: AmphiBee AI Visibility 2.0.0\n"
+"Project-Id-Version: AmphiBee AI Visibility 2.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Pollora/AiVisibility/issues\n"
 "Last-Translator: Pollora\n"
 "Language-Team: Pollora\n"

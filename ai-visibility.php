@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AmphiBee AI Visibility
  * Description: Maximize site visibility for AI engines — llms.txt, Markdown endpoints, robots.txt AI directives, AI discovery files, and MCP abilities.
- * Version: 2.0.0
+ * Version: 2.1.0
  * Author: AmphiBee
  * Author URI: https://amphibee.fr
  * Requires PHP: 8.3
@@ -21,7 +21,7 @@ use Pollora\AiVisibilityCore\Settings;
 
 defined('ABSPATH') || exit;
 
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 const PLUGIN_FILE = __FILE__;
 const PLUGIN_DIR = __DIR__;
 

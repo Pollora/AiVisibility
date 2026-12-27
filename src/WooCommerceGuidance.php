@@ -46,6 +46,12 @@ final class WooCommerceGuidance
         // Before the filters of the site, which are documented as receiving the complete file.
         add_filter('ai_visibility_llms_txt', [$this, 'append'], 5);
         add_action('admin_init', [$this, 'refreshWhenStoreChanges']);
+
+        // A setting changed by WP-CLI, the REST API or a task, with no admin page in between.
+        foreach (self::SOURCES as $option) {
+            add_action("add_option_{$option}", [$this, 'forget']);
+            add_action("update_option_{$option}", [$this, 'forget']);
+        }
     }
 
     /**
@@ -63,14 +69,26 @@ final class WooCommerceGuidance
     }
 
     /**
+     * Drop the stored llms.txt, for the library to build it again on the next visit.
+     */
+    public function forget(): void
+    {
+        $path = Provider::library()->uploads()->path(Artifact::LlmsTxt->value);
+
+        if ($path !== null && is_file($path)) {
+            wp_delete_file($path);
+        }
+    }
+
+    /**
      * Drop the stored llms.txt when what WooCommerce says may have changed.
      *
      * The library builds it again on the next visit, in the language of the site. Built here, it
      * would take the language of whoever is in the admin.
      *
      * The file is stored on disk and otherwise rebuilt when content is saved, which none of these
-     * changes is. One comparison on admin pages covers them all, updates of either plugin included:
-     * whoever changes a setting is there to see the next page load.
+     * changes is. Settings are caught as they are saved; this comparison on admin pages covers the
+     * rest, updates and activation of either plugin included.
      */
     public function refreshWhenStoreChanges(): void
     {
@@ -80,11 +98,7 @@ final class WooCommerceGuidance
             return;
         }
 
-        $path = Provider::library()->uploads()->path(Artifact::LlmsTxt->value);
-
-        if ($path !== null && is_file($path)) {
-            wp_delete_file($path);
-        }
+        $this->forget();
 
         update_option(self::STATE_OPTION, $state);
     }

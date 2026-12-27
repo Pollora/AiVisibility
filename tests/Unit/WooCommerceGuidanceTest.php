@@ -136,6 +136,17 @@ describe('dropping an outdated file', function (): void {
         'woocommerce_feature_ucp_enabled',
     ]);
 
+    it('happens as soon as a setting is saved, without waiting for an admin page', function (): void {
+        $this->guidance->register();
+
+        expect(has_action('update_option_woocommerce_coming_soon', 'Pollora\AiVisibility\WooCommerceGuidance->forget()'))->not->toBeFalse()
+            ->and(has_action('add_option_woocommerce_coming_soon', 'Pollora\AiVisibility\WooCommerceGuidance->forget()'))->not->toBeFalse();
+
+        $this->guidance->forget();
+
+        expect(is_file($this->file))->toBeFalse();
+    });
+
     it('remembers the store even when there is no file yet', function (): void {
         unlink($this->file);
 

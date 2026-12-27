@@ -118,7 +118,7 @@ describe('plugin constants', function () use ($root): void {
     it('uninstalls exactly the options the plugin creates', function () use ($root): void {
         $uninstall = (string) file_get_contents($root . '/uninstall.php');
 
-        foreach (['ai_visibility_settings', 'ai_visibility_last_generated', 'ai_visibility_flush_rewrite'] as $option) {
+        foreach (['ai_visibility_settings', 'ai_visibility_last_generated', 'ai_visibility_flush_rewrite', Pollora\AiVisibility\WooCommerceGuidance::STATE_OPTION] as $option) {
             expect($uninstall)->toContain("delete_option('{$option}')");
         }
     });

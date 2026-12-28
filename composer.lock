@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "36d59273d1c4f134766a10a3e987d368",
+    "content-hash": "a56e4e752a589bca0156664ca09ddb5f",
     "packages": [
         {
             "name": "pollora/ai-visibility-core",
@@ -2406,7 +2406,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-04T09:27:29+00:00"
+            "time": "2026-12-04T09:27:29+00:00",
+            "published-time": "2026-12-04T09:28:08+00:00"
         },
         {
             "name": "phpstan/phpstan-deprecation-rules",
